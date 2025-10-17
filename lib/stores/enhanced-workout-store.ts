@@ -95,6 +95,10 @@ interface EnhancedWorkoutState {
   getStreakInsights: () => any
   getProgressInsights: () => any
   getHabitRecommendations: () => string[]
+  
+  // Helper functions
+  calculateOneRepMax: (weight: number, reps: number, rpe: number) => number
+  isConsecutiveDay: (lastDate?: string) => boolean
 }
 
 export const useEnhancedWorkoutStore = create<EnhancedWorkoutState>()(
@@ -161,14 +165,25 @@ export const useEnhancedWorkoutStore = create<EnhancedWorkoutState>()(
           notes
         }
 
-        // Update habit data
-        const newStreak = this.isConsecutiveDay(habitData.lastWorkoutDate) ? habitData.streak + 1 : 1
+        // Update habit data (guard for undefined)
+        const currentHabitData = habitData || get().habitData || {
+          streak: 0,
+          longestStreak: 0,
+          totalWorkouts: 0,
+          weeklyGoal: 4,
+          currentWeekWorkouts: 0,
+          lastWorkoutDate: undefined,
+          consistencyScore: 0,
+          weeklyAdherence: []
+        }
+
+        const newStreak = get().isConsecutiveDay(currentHabitData.lastWorkoutDate) ? currentHabitData.streak + 1 : 1
         const updatedHabitData = {
-          ...habitData,
+          ...currentHabitData,
           streak: newStreak,
-          longestStreak: Math.max(habitData.longestStreak, newStreak),
-          totalWorkouts: habitData.totalWorkouts + 1,
-          currentWeekWorkouts: habitData.currentWeekWorkouts + 1,
+          longestStreak: Math.max(currentHabitData.longestStreak, newStreak),
+          totalWorkouts: currentHabitData.totalWorkouts + 1,
+          currentWeekWorkouts: currentHabitData.currentWeekWorkouts + 1,
           lastWorkoutDate: now.split('T')[0]
         }
 

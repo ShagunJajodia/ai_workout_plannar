@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { useAuthStore } from '@/lib/stores/auth-store'
 
 interface Experiment {
   id: string
@@ -36,6 +37,9 @@ interface ExperimentState {
   
   // Analytics
   getExperimentResults: (experimentKey: string) => any
+  
+  // Helper
+  hashString: (str: string) => number
 }
 
 export const useExperimentStore = create<ExperimentState>((set, get) => ({

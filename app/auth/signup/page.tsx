@@ -12,7 +12,7 @@ import { Label } from '@/components/ui/label'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Dumbbell, Eye, EyeOff } from 'lucide-react'
-import { signUp } from '@/lib/auth'
+// Call the server API instead of importing server-only logic
 import { toast } from 'sonner'
 
 const signUpSchema = z.object({
@@ -49,7 +49,13 @@ export default function SignUpPage() {
     setError('')
 
     try {
-      await signUp(data.email, data.password, data.name)
+      const res = await fetch('/api/auth/signup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: data.email, password: data.password, name: data.name }),
+      })
+      const json = await res.json()
+      if (!res.ok) throw new Error(json?.error || 'Failed to create account')
       toast.success('Account created successfully!')
       router.push('/onboarding')
     } catch (err: any) {

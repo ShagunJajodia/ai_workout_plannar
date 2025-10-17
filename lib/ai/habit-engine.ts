@@ -147,7 +147,7 @@ export class HabitEngine {
     }
 
     // Course correction
-    if (habitData.weeklyAdherence.slice(-2).every(rate => rate < 0.5)) {
+    if (habitData.weeklyAdherence.slice(-2).every((rate: number) => rate < 0.5)) {
       nudges.push({
         id: crypto.randomUUID(),
         type: 'course_correction',

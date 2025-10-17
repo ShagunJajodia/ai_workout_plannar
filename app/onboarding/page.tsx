@@ -14,7 +14,7 @@ import { Checkbox } from '@/components/ui/checkbox'
 import { Progress } from '@/components/ui/progress'
 import { Badge } from '@/components/ui/badge'
 import { ArrowRight, ArrowLeft, Target, Calendar, Wrench, AlertTriangle } from 'lucide-react'
-import { supabase } from '@/lib/supabase'
+import { supabase } from '@/lib/supabase_tmp'
 import { useAuthStore } from '@/lib/stores/auth-store'
 import { toast } from 'sonner'
 

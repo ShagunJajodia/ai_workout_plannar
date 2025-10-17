@@ -19,7 +19,8 @@ import {
   Search,
   Filter,
   BarChart3,
-  Database
+  Database,
+  CheckCircle2
 } from 'lucide-react'
 import { toast } from 'sonner'
 

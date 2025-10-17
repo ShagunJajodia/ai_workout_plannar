@@ -307,8 +307,8 @@ export function generatePlanDiff(oldPlan: GeneratedPlan, newPlan: GeneratedPlan)
     day.exercises.forEach(ex => newExerciseIds.add(ex.id))
   )
   
-  const addedCount = [...newExerciseIds].filter(id => !oldExerciseIds.has(id)).length
-  const removedCount = [...oldExerciseIds].filter(id => !newExerciseIds.has(id)).length
+  const addedCount = Array.from(newExerciseIds).filter(id => !oldExerciseIds.has(id)).length
+  const removedCount = Array.from(oldExerciseIds).filter(id => !newExerciseIds.has(id)).length
   
   if (addedCount > 0) changes.push(`Added ${addedCount} new exercises`)
   if (removedCount > 0) changes.push(`Removed ${removedCount} exercises`)

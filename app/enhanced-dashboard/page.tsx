@@ -18,7 +18,8 @@ import {
   Brain,
   Zap,
   Trophy,
-  AlertTriangle
+  AlertTriangle,
+  Play
 } from 'lucide-react'
 import { Header } from '@/components/layout/header'
 import { Sidebar } from '@/components/layout/sidebar'

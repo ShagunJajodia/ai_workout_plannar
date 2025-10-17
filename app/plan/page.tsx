@@ -24,6 +24,7 @@ import { useWorkoutStore } from '@/lib/stores/workout-store'
 import { useAuthStore } from '@/lib/stores/auth-store'
 import { format, parseISO } from 'date-fns'
 import { toast } from 'sonner'
+import Link from 'next/link'
 
 export default function PlanPage() {
   const [loading, setLoading] = useState(false)
@@ -265,7 +266,7 @@ export default function PlanPage() {
 
             {/* Week Tabs */}
             <Tabs value={selectedWeek.toString()} onValueChange={(value) => setSelectedWeek(parseInt(value))}>
-              <div className="flex flex-wrap gap-2 mb-6">
+              <TabsList className="flex flex-wrap gap-2 mb-6">
                 {Array.from({ length: 12 }, (_, i) => (
                   <TabsTrigger
                     key={i}
@@ -280,7 +281,7 @@ export default function PlanPage() {
                     )}
                   </TabsTrigger>
                 ))}
-              </div>
+              </TabsList>
 
               {Array.from({ length: 12 }, (_, weekIndex) => (
                 <TabsContent key={weekIndex} value={weekIndex.toString()}>

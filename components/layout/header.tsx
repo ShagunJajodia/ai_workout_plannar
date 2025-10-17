@@ -6,7 +6,6 @@ import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet'
 import { Menu, Dumbbell, User, BarChart3, BookOpen, Users, Settings } from 'lucide-react'
 import { useAuthStore } from '@/lib/stores/auth-store'
-import { signOut } from '@/lib/auth'
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false)
@@ -27,9 +26,18 @@ export function Header() {
     navigation.push({ name: 'Admin', href: '/admin', icon: Settings })
   }
 
+  const { setUser } = useAuthStore()
+
   const handleSignOut = async () => {
-    await signOut()
-    setIsOpen(false)
+    try {
+      await fetch('/api/auth/signout', { method: 'POST' })
+      // clear local client state
+      setUser(null)
+      setIsOpen(false)
+    } catch (err) {
+      // still close the menu on error
+      setIsOpen(false)
+    }
   }
 
   return (

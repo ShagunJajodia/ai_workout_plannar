@@ -128,9 +128,9 @@ export default function LibraryPage() {
     return matchesSearch && matchesMuscle && matchesEquipment && matchesCategory
   })
 
-  const muscleGroups = [...new Set(mockExercises.map(ex => ex.primary_muscle.toLowerCase()))]
-  const equipmentTypes = [...new Set(mockExercises.map(ex => ex.equipment.toLowerCase()))]
-  const categories = [...new Set(mockExercises.map(ex => ex.category.toLowerCase()))]
+  const muscleGroups = Array.from(new Set(mockExercises.map(ex => ex.primary_muscle.toLowerCase())))
+  const equipmentTypes = Array.from(new Set(mockExercises.map(ex => ex.equipment.toLowerCase())))
+  const categories = Array.from(new Set(mockExercises.map(ex => ex.category.toLowerCase())))
 
   return (
     <div className="min-h-screen bg-gray-50">

@@ -12,7 +12,7 @@ import { Label } from '@/components/ui/label'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Dumbbell, Eye, EyeOff } from 'lucide-react'
-import { signIn } from '@/lib/auth'
+// Call server API instead of importing server-only logic
 import { toast } from 'sonner'
 
 const signInSchema = z.object({
@@ -41,7 +41,13 @@ export default function SignInPage() {
     setError('')
 
     try {
-      await signIn(data.email, data.password)
+      const res = await fetch('/api/auth/signin', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: data.email, password: data.password }),
+      })
+      const json = await res.json()
+      if (!res.ok) throw new Error(json?.error || 'Failed to sign in')
       toast.success('Welcome back!')
       router.push('/dashboard')
     } catch (err: any) {

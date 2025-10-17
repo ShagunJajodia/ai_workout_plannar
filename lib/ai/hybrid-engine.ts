@@ -34,7 +34,8 @@ export class HybridPlanEngine {
     } else {
       // Exploit: select best performing arm
       let bestArm: PlanVariant | null = null
-      for (const arm of this.banditArms.values()) {
+      const arms = Array.from(this.banditArms.values())
+      for (const arm of arms) {
         if (!bestArm || arm.averageReward > bestArm.averageReward) {
           bestArm = arm
         }
@@ -46,7 +47,7 @@ export class HybridPlanEngine {
   // Score exercises using hybrid approach
   scoreExercises(
     exercises: any[],
-    userProfile: any,
+    userProfile: { goal: string; experience: 'BEGINNER' | 'INTERMEDIATE' | 'ADVANCED' },
     constraints: any,
     historicalData?: any
   ): ExerciseScore[] {
@@ -73,7 +74,7 @@ export class HybridPlanEngine {
     })
   }
 
-  private calculateRuleScore(exercise: any, userProfile: any, constraints: any): number {
+  private calculateRuleScore(exercise: { primary_muscle: string; skill_level: 'BEGINNER' | 'INTERMEDIATE' | 'ADVANCED'; equipment: string; contraindications?: string[] }, userProfile: { goal: string; experience: 'BEGINNER' | 'INTERMEDIATE' | 'ADVANCED' }, constraints: any): number {
     let score = 0.5 // Base score
 
     // Goal alignment
@@ -205,7 +206,9 @@ export class HybridPlanEngine {
       }
     }
 
-    return goalExerciseMapping[goal as keyof typeof goalExerciseMapping]?.[exercise.category] || 0.5
+  const mapping = goalExerciseMapping[goal as keyof typeof goalExerciseMapping] as Record<string, number> | undefined
+  const categoryKey = String(exercise.category)
+  return mapping?.[categoryKey] ?? 0.5
   }
 
   private getExperienceMatchScore(exercise: any, experience: string): number {
@@ -215,7 +218,9 @@ export class HybridPlanEngine {
       'ADVANCED': { 'BEGINNER': 0.6, 'INTERMEDIATE': 0.9, 'ADVANCED': 1.0 }
     }
 
-    return experienceMatrix[experience as keyof typeof experienceMatrix]?.[exercise.skill_level] || 0.5
+    const expMapping = experienceMatrix[experience as keyof typeof experienceMatrix] as Record<string, number> | undefined
+    const skillKey = String(exercise.skill_level)
+    return expMapping?.[skillKey] ?? 0.5
   }
 
   private getEquipmentPreferenceScore(exercise: any, userProfile: any): number {

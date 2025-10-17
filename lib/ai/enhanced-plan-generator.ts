@@ -1,12 +1,24 @@
 import { HybridPlanEngine } from './hybrid-engine'
 import { ExerciseTemplate, UserConstraints, PlanDay, filterExercisesByConstraints } from './rules'
 
+interface UserProfile {
+  goal: string
+  experience: 'BEGINNER' | 'INTERMEDIATE' | 'ADVANCED'
+  days_per_week: number
+  minutes_per_day: number
+  constraints: {
+    injuries: string[]
+    equipment: string[]
+  }
+  dislikes: number[]
+}
+
 interface EnhancedGeneratePlanRequest {
   weeks: number
   templateCandidates: ('PPL' | 'UL_LL' | 'FULL_BODY')[]
   startDate: string
   userId: string
-  userProfile: any
+  userProfile: UserProfile
   historicalData?: any
   preferences?: {
     priorityMuscles?: string[]
@@ -207,7 +219,7 @@ export class EnhancedPlanGenerator {
     // 2. Filter exercises by constraints
     const constraints: UserConstraints = {
       injuries: userProfile.constraints?.injuries || [],
-      equipment: userProfile.equipment || ['BODYWEIGHT'],
+      equipment: userProfile.constraints?.equipment || ['BODYWEIGHT'],
       dislikes: userProfile.dislikes || []
     }
     
@@ -367,7 +379,7 @@ export class EnhancedPlanGenerator {
     })
   }
 
-  private calculatePlanConfidence(scoredExercises: any[], userProfile: any): number {
+  private calculatePlanConfidence(scoredExercises: any[], userProfile: UserProfile): number {
     const avgScore = scoredExercises.reduce((sum, ex) => sum + ex.score, 0) / scoredExercises.length
     const constraintCount = (userProfile.constraints?.injuries?.length || 0) + 
                            (userProfile.dislikes?.length || 0)
@@ -376,7 +388,7 @@ export class EnhancedPlanGenerator {
     return Math.max(0.5, Math.min(1.0, avgScore - (constraintCount * 0.05)))
   }
 
-  private predictAdherence(userProfile: any, template: string, historicalData?: any): number {
+  private predictAdherence(userProfile: UserProfile, template: string, historicalData?: any): number {
     let baseAdherence = 0.75
 
     // Experience factor
@@ -433,7 +445,7 @@ export class EnhancedPlanGenerator {
 
   private generateComprehensiveRationale(
     template: string,
-    userProfile: any,
+    userProfile: UserProfile,
     constraints: UserConstraints,
     confidence: number,
     expectedAdherence: number,
